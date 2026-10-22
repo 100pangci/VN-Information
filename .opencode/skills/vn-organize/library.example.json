@@ -1,0 +1,7 @@
+{
+  "library_root": "~/Games/VisualNovels",
+  "inbox": "~/Games/VisualNovels/Inbox",
+  "excluded_directories": ["Inbox", "Deferred"],
+  "reports_dir": "reports",
+  "proxy": null
+}

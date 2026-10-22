@@ -1,0 +1,38 @@
+# Local library inventories, API responses, execution logs and progress files.
+/reports/
+
+# Machine-specific library paths, preferences and notes.
+*.local.json
+*.local.md
+/AGENTS.md
+
+# Secrets; example files may be published, real credentials must not be.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OpenCode runtime files; the project skill itself must remain tracked.
+/.opencode/*
+!/.opencode/skills/
+
+# Python environments, bytecode and test/tool caches.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local editor and OS metadata.
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp

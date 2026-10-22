@@ -1,0 +1,25 @@
+{
+  "active_template": "现有目录",
+  "sanitize": true,
+  "unknown": "NO DATA",
+  "omit_empty_brackets": true,
+  "title_source": "original",
+  "date_source": "base_release",
+  "templates": [
+    {
+      "name": "现有目录",
+      "folder": "[{developer}]{title}",
+      "archive": "[{developer}][{date}]{title}[{vid}][{platform}][{group}][{patch_date}][{language}]"
+    },
+    {
+      "name": "带 VNDB ID",
+      "folder": "[{developer}]{title}[{vid}]",
+      "archive": "[{developer}][{date}]{title}[{vid}][{platform}][{group}][{patch_date}][{language}]"
+    },
+    {
+      "name": "GUI 完整格式",
+      "folder": "[{developer}][{date}]{title}[{vid}][{platform}][{group}][{patch_date}][{language}]",
+      "archive": "[{developer}][{date}]{title}[{vid}][{platform}][{group}][{patch_date}][{language}]"
+    }
+  ]
+}
