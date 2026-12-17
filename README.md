@@ -1,8 +1,16 @@
 # 视觉小说整理 Skill
 
+<a name="project-top"></a>
+
+<p align="center"><img src=".github/readme-banner.svg" width="100%" alt="Agent skill / Visual novels — A tidy visual novel library"></p>
+
+<p align="center"><a href="#guide-1">配置自己的游戏库</a> &nbsp; · &nbsp; <a href="#guide-2">自定义命名</a> &nbsp; · &nbsp; <a href="#guide-4">批量预览与恢复</a></p>
+
 项目级 OpenCode skill：`.opencode/skills/vn-organize/SKILL.md`。
 
 用于识别视觉小说及实际发行版本、自定义命名、生成整理预览，再由用户确认具体操作。Python 3，辅助脚本无第三方依赖。
+
+<a name="guide-1"></a>
 
 ## 配置自己的游戏库
 
@@ -13,6 +21,8 @@
 在这个目录启动 OpenCode，使用：
 
 > 使用 @vn-organize，检查待整理区前 5 个条目，先给我整理方案，不要移动文件。
+
+<a name="guide-2"></a>
 
 ## 自定义命名
 
@@ -39,6 +49,8 @@
 - `tests/`：离线单元测试，不读取 NAS。
 
 辅助脚本不会移动、解压、重命名或删除任何游戏文件。创建这个 skill 不等于执行游戏整理。
+
+<a name="guide-4"></a>
 
 ## 批量预览与恢复
 
@@ -78,3 +90,7 @@ python3 -m unittest discover -s .opencode/skills/vn-organize/tests -v
 ```
 
 如需在所有项目中使用，可将整个 `vn-organize` 目录复制到 `~/.config/opencode/skills/`；本项目只提供项目级安装，不修改全局配置。
+
+---
+
+<p align="center"><a href="https://github.com/100pangci">100pangci</a> &nbsp; · &nbsp; <a href="#project-top">↑ VN-Information</a></p>
