@@ -66,11 +66,15 @@ python3 .opencode/skills/vn-organize/scripts/recheck_vnid_candidates.py \
   --output reports/recheck.json --progress reports/recheck-progress.json
 ```
 
+第一次预览必须在 `--limit N`（正整数）和 `--all` 之间选一个。默认排除 `Inbox`、`Deferred`，额外的 `--exclude-dir` 只接受根目录下一层的目录名。小批预览结束后，若已确认要查全库，改用 `--all` 并换一组新的输出和进度文件名。
+
+两个脚本都会在写出结果 JSON 时一并生成同名 Markdown，例如 `reports/preview.md`。请给结果、检查点和 Markdown 分配独立路径，避免覆盖已有报告。复核脚本只处理 `ambiguous_exact`、`candidate_review`、`exact_but_incomplete` 和 `not_found`。遇到 `query_failed`，请先恢复产生该错误的那一步。
+
 - 标题精确匹配忽略大小写、字符宽度和空白，但保留 `＋`、`!` 等标点，避免把续作/附加篇误认成本篇。
-- 两个批量脚本每完成一项就保存检查点；Ctrl+C 保存进度并返回 130。
+- 两个批量脚本每完成一项就保存检查点。连续 5 次查询错误会暂停，处理过程中按 Ctrl+C 会保存进度并返回 130。
 - 中断或请求失败后，使用原命令加 `--resume`，先重试失败项，再处理剩余项。不重复已有成功项。
 - `traversal_complete` 表示计划已遍历；只有已遍历且没有 `query_failed` 才会 `complete=true`、退出码为 0。它不表示所有作品都已识别或批准整理。
-- 旧版检查点不兼容新的匹配规则，请使用新的报告文件名重新生成；不会覆盖原报告。
+- `--resume` 只接受未完成的 `schema_version=2` 检查点，并核对根目录或输入文件路径与查询计划。计划变化、版本过旧或已完成时，请换一组文件名重新生成。
 - 网络共享的挂载、权限和授权范围仍需由 Agent 在调用前确认；脚本不负责挂载 NAS。
 
 ## 上传 GitHub 前

@@ -56,6 +56,7 @@ description: 整理视觉小说、Galgame 和 VN 游戏资料；参考 VNDB-GUI 
 - 用户要求给整个游戏库根目录批量补 VNDB ID 时，使用 `scripts/bulk_vnid_preview.py` 做只读一层目录扫描和串行查询。先用 `--limit 5` 验证，再经用户授权用 `--all`；它只将唯一、完整、精确标题匹配列为建议（忽略大小写、宽度和空白，保留 `＋` 等标点），其余标为人工复核/未找到。通过重复 `--exclude-dir` 排除本地配置中的特殊目录。进度和预览写在本地报告目录，不改 NAS。批量预览完成后仍须展示并等用户确认，不能因 `exact_unique` 自动重命名。
 - 未决项可用 `scripts/recheck_vnid_candidates.py` 二次复核：先查询完整原名，只有完整原名未匹配时才尝试删减标签。删掉 FHD、完全版、重制/语言等线索后的结果仅为 `fallback_candidate_review`，不能据此确认实际版本或直接追加 ID。
 - 两个批量脚本都逐项保存进度，Ctrl+C 后可用相同参数加 `--resume` 重试失败项并继续未处理项。存在 `query_failed` 时 `complete=false`、退出非零；`traversal_complete` 仅表示已遍历。旧版检查点不复用，使用新报告文件名重新预览。
+- 区分查询失败和匹配未决。检查点必须与本次计划相符。复核脚本只选择 `ambiguous_exact`、`candidate_review`、`exact_but_incomplete` 和 `not_found`。若连续 5 次查询错误而暂停，先排查连接或限速。为每次新预览预留独立的结果 JSON、同名 Markdown 和进度 JSON。
 - 批量查询遵守 VNDB 限速，可能耗时较久；需要代理时使用用户提供的 HTTP(S) 地址显式传 `--proxy`，不要并发请求。
 
 - 有可靠 `vID` 时先查 ID，仍需核对原标题和本地内容；下载站文件名的 ID 也可能错。
